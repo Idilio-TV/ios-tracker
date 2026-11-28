@@ -52,7 +52,8 @@ open class ScreenshotManager {
     private var blurRadius = 2.5
     // this affects how big the image will be compared to real phone screan.
     // we also can use default UIScreen.main.scale which is around 3.0 (dense pixel screen)
-    private var screenScale = 1.25
+    // Idilio: 1.0 instead of upstream's 1.25, ~36% fewer pixels per frame (bot-server staging and S3).
+    private var screenScale = 1.0
     private var settings: (captureRate: Double, imgCompression: Double) = (captureRate: 0.33, imgCompression: 0.5)
     private var openReplay = Openreplay.shared
     
